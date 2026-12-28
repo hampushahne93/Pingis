@@ -1,0 +1,15 @@
+{
+  "name": "pingis",
+  "version": "1.0.0",
+  "description": "Pingis i 3D – mot bottar eller med polarna online",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node test/boll.mjs && node test/online.mjs",
+    "bundle": "node tools/bygg.mjs"
+  },
+  "dependencies": { "ws": "^8.18.0" },
+  "devDependencies": { "esbuild": "^0.25.0", "three": "^0.188.0" }
+}
