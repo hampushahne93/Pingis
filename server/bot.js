@@ -1,6 +1,6 @@
 // Boten svingar som en spelare: den väljer ett svep och får samma slag som du hade fått. Hinner den inte fram missar den.
 import { PLANE, stroke, serve } from './boll.js';
-const L = { easy: { run: 1.5, miss: .13, noise: 1.9, pow: .3, var: .3, wide: .5, spin: .0005 }, normal: { run: 2.3, miss: .055, noise: 1.25, pow: .5, var: .4, wide: .85, spin: .0003 }, hard: { run: 3.2, miss: .018, noise: .85, pow: .74, var: .4, wide: 1.2, spin: .0001 } };
+const L = { easy: { run: 1.5, miss: .13, noise: 1.9, pow: .16, var: .2, wide: .35, spin: .0005 }, normal: { run: 2.3, miss: .055, noise: 1.25, pow: .38, var: .35, wide: .75, spin: .0003 }, hard: { run: 3.2, miss: .018, noise: .85, pow: .74, var: .4, wide: 1.2, spin: .0001 } };
 const rn = a => (Math.random() * 2 - 1) * a;
 // pc = var bollen kommer (sett från boten), tid = hur lång tid boten har på sig
 export function reach(bot, level, pc, tid, b) { const P = L[level] ?? L.normal, need = Math.max(0, Math.abs(pc[0] - bot.x) - .3) / Math.max(.12, tid - .14), fast = Math.max(0, Math.hypot(b.vx, b.vz) - 7) * .012; const p = P.miss + Math.max(0, need - P.run) * .55 + fast * P.miss * 9 + Math.hypot(b.wx, b.wy) * P.spin; return Math.random() > p; }

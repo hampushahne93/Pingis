@@ -53,11 +53,11 @@ function solve(p, U, w, tx, tz, help) {
 }
 const gauss = () => { let u = 0; while (!u) u = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(Math.PI * 2 * Math.random()); };
 export function spinOf(sw, r) { const top = sw.vy > .25 ? 30 + (sw.vy - .25) * 78 * r.spin : sw.vy < -.25 ? (sw.vy + .25) * 66 * r.spin : 30; return [-clamp(top, -170, 240), clamp(sw.vx * 34 * r.spin, -110, 110), clamp(sw.vx * 10, -30, 30)]; }
-export function stroke(b, sw, r, { q = 1, noise = 1, help = 12 } = {}) {
+export function stroke(b, sw, r, { q = 1, noise = 1, help = 12, safe = 0 } = {}) {
   const pw = clamp(Math.hypot(sw.vx * .6, sw.vy) / 2.9, 0, 1), chop = sw.vy < -.25, inc = Math.hypot(b.vx, b.vz), w = spinOf(sw, r), sIn = b.wx; // sIn > 0: överskruv mot mig, < 0: underskruv
   const own = Math.min(1, Math.abs(sw.vy) / 1.5), eff = sIn > 0 ? sIn * .0021 * (1 - own * .75) : sIn * .0036 * (sw.vy > .25 ? 1 - own * .9 : chop ? .1 : 1);
   const U = chop ? 3.7 + pw * 2.6 + inc * .06 : 4.2 + Math.pow(pw, 1.35) * 10.4 * r.speed + inc * .14, err = noise * (.045 + pw * pw * .1 + (1 - q) * .17) / r.ctrl;
-  const tx = clamp(b.x * .12 + sw.vx * .34 + (b.wy * -.0009) + gauss() * err, -1.05, 1.05), tz = -clamp(.74 + pw * .36 + eff / r.ctrl + gauss() * err * 1.05, -.1, 1.9);
+  const tx = clamp(b.x * .12 + sw.vx * .34 + (b.wy * -.0009) + gauss() * err, safe ? -safe : -1.05, safe || 1.05), tz = -clamp(.74 + pw * .36 + eff / r.ctrl + gauss() * err * 1.05, safe ? .5 : -.1, safe ? 1.36 - safe * .2 : 1.9);
   return { v: solve([b.x, b.y, b.z], U, w, tx, tz, help).map(x => +x.toFixed(4)), w: w.map(x => +x.toFixed(2)), pw };
 }
 const over = R => { for (let i = 5; i < R.pts.length; i += 3) if (R.pts[i] <= 0) return R.pts[i - 1] - NT - RB; return 0; };

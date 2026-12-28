@@ -1,11 +1,11 @@
 // Matchen: serve, bollar, poäng och set. Fler än två? Då står vinnaren kvar och nästa i kön går in.
 import { Base, T, CHARS } from './base.js'; import { run, judge, at, stateAt, turn, TOSS, PLANE, tossY } from './boll.js'; import { RACKS, RACK_IDS } from './rack.js'; import { reach, botStroke, botServe } from './bot.js';
 export { CHARS, RACK_IDS };
-export const PTS = [5, 11, 21], SETS = [1, 2, 3], TEMPO = { lugnt: .74, vanligt: .87, snabbt: 1 };
+export const PTS = [5, 11, 21], SETS = [1, 2, 3], TEMPO = { lugnt: .58, vanligt: .76, snabbt: .95 };
 const num = (a, m) => Array.isArray(a) && a.length === 3 && a.every(x => Number.isFinite(x) && Math.abs(x) <= m), r3 = a => a.map(x => +x.toFixed(4));
 export class Room extends Base {
   constructor(code, o, end) { super(code, { ...o, size: 2 }, end); this.rulesFrom(o); this.demo = !!o.demo; }
-  rulesFrom(o) { this.to = PTS.includes(o.to) ? o.to : this.to ?? 11; this.sets = SETS.includes(o.sets) ? o.sets : this.sets ?? 1; this.tempo = Object.hasOwn(TEMPO, o.tempo) ? o.tempo : this.tempo ?? 'vanligt'; }
+  rulesFrom(o) { this.to = PTS.includes(o.to) ? o.to : this.to ?? 11; this.sets = SETS.includes(o.sets) ? o.sets : this.sets ?? 1; this.tempo = Object.hasOwn(TEMPO, o.tempo) ? o.tempo : this.tempo ?? 'lugnt'; }
   config(pid, m) { if (pid !== this.host || this.phase !== 'lobby') return; this.rulesFrom(m); super.config(pid, { level: m.level }); }
   get MAX() { return 6; }
   fresh() { return { won: 0, best: 0, x: 0 }; }
